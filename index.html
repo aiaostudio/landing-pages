@@ -1,27 +1,637 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aiao Studio - Landing Pages</title>
-    <style>
-        body { font-family: system-ui, sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; }
-        h1 { color: #FA4616; }
-        ul { list-style: none; padding: 0; }
-        li { margin: 10px 0; }
-        a { color: #282828; text-decoration: none; }
-        a:hover { color: #FA4616; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr. Choffel | Gynecology Surgeon</title>
+  <meta
+    name="description"
+    content="Dr. Alexy Choffel, Obstetrics and Gynaecology Surgeon in Geneva. Compassionate, personalized, and minimally invasive care for women's health."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Parisienne&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-deep-blue: #2c4c63;
+      --brand-muted-blue: #6f8899;
+      --brand-warm-brown: #afa194;
+      --brand-cream: #edece7;
+      --text-main: #1f2a33;
+      --text-soft: #4f5f6b;
+      --white: #ffffff;
+      --radius: 14px;
+      --shadow-soft: 0 10px 30px rgba(44, 76, 99, 0.12);
+      --container: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Satoshi", "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text-main);
+      background: var(--brand-cream);
+      line-height: 1.55;
+    }
+
+    .container {
+      width: min(var(--container), 92vw);
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(237, 236, 231, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(44, 76, 99, 0.13);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      color: var(--brand-deep-blue);
+      text-decoration: none;
+    }
+
+    .brand-signature {
+      font-family: "Parisienne", "Brush Script MT", cursive;
+      font-size: 1.55rem;
+      line-height: 1;
+    }
+
+    .brand-subtitle {
+      font-size: 0.84rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--brand-deep-blue);
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+
+    .nav-links a:hover {
+      background: rgba(111, 136, 153, 0.14);
+    }
+
+    .btn {
+      display: inline-block;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      text-decoration: none;
+      padding: 11px 18px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--brand-deep-blue);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: #244055;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--brand-deep-blue);
+      border-color: var(--brand-muted-blue);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(111, 136, 153, 0.12);
+    }
+
+    .hero {
+      padding: 78px 0 48px;
+      background: linear-gradient(160deg, rgba(237, 236, 231, 1) 0%, rgba(237, 236, 231, 1) 52%, rgba(175, 161, 148, 0.2) 100%);
+      border-bottom: 1px solid rgba(44, 76, 99, 0.12);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.1rem, 4.6vw, 3.35rem);
+      color: var(--brand-deep-blue);
+      line-height: 1.1;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      color: var(--brand-deep-blue);
+      line-height: 1.18;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+      color: var(--brand-deep-blue);
+    }
+
+    p {
+      margin: 0 0 14px;
+      color: var(--text-main);
+    }
+
+    .lead {
+      font-size: 1.08rem;
+      color: var(--text-soft);
+      max-width: 62ch;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid rgba(44, 76, 99, 0.12);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .appointment {
+      background: rgba(111, 136, 153, 0.08);
+      border: 1px solid rgba(44, 76, 99, 0.12);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .appointment h3 {
+      margin-bottom: 4px;
+    }
+
+    .appointment p {
+      color: var(--text-soft);
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+    }
+
+    .appointment-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .btn-block {
+      width: 100%;
+      text-align: center;
+    }
+
+    .section {
+      padding: 66px 0;
+      border-bottom: 1px solid rgba(44, 76, 99, 0.09);
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 24px;
+      max-width: 76ch;
+    }
+
+    .kicker {
+      color: var(--brand-muted-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .muted {
+      color: var(--text-soft);
+    }
+
+    .list-clean {
+      margin: 8px 0 0;
+      padding: 0 0 0 18px;
+    }
+
+    .list-clean li {
+      margin-bottom: 8px;
+    }
+
+    .quote {
+      border-left: 4px solid var(--brand-warm-brown);
+      padding: 2px 0 2px 12px;
+      margin: 0;
+      color: var(--text-soft);
+      font-style: italic;
+    }
+
+    .testimonial-name {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--brand-deep-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .banner {
+      margin-top: 24px;
+      background: var(--brand-deep-blue);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .banner h3,
+    .banner p {
+      color: var(--white);
+      margin: 0;
+    }
+
+    .banner .btn-primary {
+      background: var(--white);
+      color: var(--brand-deep-blue);
+    }
+
+    .footer {
+      padding: 30px 0 40px;
+      color: var(--text-soft);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 940px) {
+      .hero-grid,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-    <h1>Cafeterías Ginebra</h1>
-    <ul>
-        <li><a href="/amaro-cafe/">Amaro Café</a></li>
-        <li><a href="/oui-coffee-bar/">Oui Coffee Bar</a></li>
-        <li><a href="/quarante-coffee/">Quarante Coffee</a></li>
-        <li><a href="/laubepine-cafe/">L'Aubépine Café</a></li>
-        <li><a href="/mame-saint-gervais/">MAME Saint Gervais</a></li>
-    </ul>
-    <p><a href="https://aiaostudio.com">← Volver a Aiao Studio</a></p>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Go to top">
+        <span class="brand-signature">Dr. Choffel</span>
+        <span class="brand-subtitle">Gynecology Surgeon</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#home">Home</a>
+        <a href="#pathologies">Pathologies</a>
+        <a href="#surgery">Surgery</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Dr. CHOFFEL</h1>
+          <p class="lead">
+            Your trusted medical professional in Obstetrics and Gynecology. Providing comprehensive and personalised care in a patient-centered approach.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#appointments">Book an appointment</a>
+            <a class="btn btn-secondary" href="#about">Learn about Alexy</a>
+          </div>
+        </div>
+        <aside id="appointments" class="appointment">
+          <h3>Book an appointment</h3>
+          <p>Select the consultation type below (OneDoc options).</p>
+          <div class="appointment-grid">
+            <a class="btn btn-secondary btn-block" href="#" aria-label="Book gynecology consultation">Gynecology consultation</a>
+            <a class="btn btn-secondary btn-block" href="#" aria-label="Book surgery consultation">Surgery consultation</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Home</p>
+          <h2>Women healthcare</h2>
+          <p class="muted">
+            Clear values and strong foundations are essential for exceptional patient care. Every case is unique. Open professional dialogue helps us navigate each situation together and make informed decisions that prioritise your health and comfort.
+          </p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Active and benevolent listening</h3>
+            <p>We take the time to understand your concerns and your specific needs.</p>
+          </article>
+          <article class="card">
+            <h3>Personalized care</h3>
+            <p>Each patient receives a treatment plan adapted to their unique situation.</p>
+          </article>
+          <article class="card">
+            <h3>Reflection before action</h3>
+            <p>We take the necessary step back to choose the best therapeutic approach.</p>
+          </article>
+          <article class="card">
+            <h3>Ethics</h3>
+            <p>Our decisions are guided by the highest ethical and medical standards. State-of-the-art.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pathologies" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Pathologies</p>
+          <h2>Identifying the origin of your symptoms</h2>
+          <p class="muted">
+            Expert management for benign conditions to ensure that every patient receives specialized, evidence-based care.
+            Our philosophy centers on a tailored, patient-first approach that aims long-term health and fertility goals.
+            We aim to restore your quality of life through the most precise and minimally invasive methods possible.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>Endometriosis &amp; Adenomyosis</h3>
+            <p>Treating these conditions requires more than a quick diagnosis, it demands experienced specialists who truly understand the disease.</p>
+          </article>
+          <article class="card">
+            <h3>Fibroids</h3>
+            <p>Fibroids are very common and, although rarely a medical danger, they can sometimes cause abnormal bleeding or compress adjacent organs, occasionally disrupting fertility or leading to pelvic pain.</p>
+          </article>
+        </div>
+
+        <div class="section-head" style="margin-top: 26px;">
+          <h3>Types of endometrial disease</h3>
+          <p class="muted">
+            While often grouped together, endometriosis and adenomyosis require distinct surgical and medical strategies.
+            Understanding their differences is the first step toward effective treatment.
+          </p>
+          <ul class="list-clean">
+            <li><strong>Endometriosis:</strong> Occurs when tissue similar to the uterine lining grows outside the uterus (on the ovaries, fallopian tubes, pelvic ligaments, bowel, and elsewhere).</li>
+            <li><strong>Adenomyosis:</strong> Occurs when this tissue infiltrates the muscular wall of the uterus (the myometrium), often causing the uterus to enlarge, become painful, and cause abnormal bleeding.</li>
+          </ul>
+        </div>
+
+        <div class="section-head">
+          <h3>Understanding your symptoms</h3>
+          <p class="muted">Every body is different, but severe pain should never be something you just have to "live with." If you or a loved one are experiencing any of the following, we are here to help:</p>
+          <ul class="list-clean">
+            <li><strong>Severe period pain:</strong> cramps that are so intense they keep you from work, school, or your daily life (dysmenorrhea).</li>
+            <li><strong>Painful intimacy:</strong> deep aching or sharp pain during or after sex (dyspareunia).</li>
+            <li><strong>Heavy bleeding:</strong> periods that are unusually heavy or last for a long time.</li>
+            <li><strong>Ongoing pelvic pain:</strong> persistent aching or discomfort in your lower belly or back, even when you are not on your period.</li>
+            <li><strong>Pain when using the bathroom:</strong> experiencing pain while peeing or having a bowel movement, especially during your period.</li>
+          </ul>
+        </div>
+
+        <div class="section-head">
+          <h3>Finding answers: Your diagnostic journey</h3>
+          <p class="muted">
+            On average, it takes about seven years for a woman to be officially diagnosed with endometriosis. We know how exhausting and frustrating that wait can be. Our goal is to bring you clarity and relief much sooner through a careful, personalized "mapping" of your condition.
+          </p>
+          <ol class="list-clean">
+            <li><strong>History taking:</strong> we listen carefully to your symptoms, pain, and personal health history.</li>
+            <li><strong>Oriented clinical examination:</strong> a precise, respectful, and gentle examination performed by our specialists.</li>
+            <li><strong>Complementary exams:</strong> we use specialized ultrasounds and MRI scans when needed. We work exclusively with strictly vetted imaging experts to ensure your results are completely accurate.</li>
+            <li><strong>Personalized care plan:</strong> a tailored treatment strategy, designed just for you.</li>
+          </ol>
+        </div>
+
+        <div class="section-head">
+          <h3>Comprehensive care</h3>
+          <p class="muted">Surgery is not always the first step. We surround you with a multidisciplinary team to manage your symptoms medically and holistically. Depending on your unique needs, we collaborate with:</p>
+          <ul class="list-clean">
+            <li><strong>Medical specialists:</strong> trusted digestive surgeons (gastroenterology), urologists, and fertility experts.</li>
+            <li><strong>Pain &amp; Hormone management:</strong> we help you explore hormonal treatments and can guide you to specialized pain management centers for targeted medications and psychological support.</li>
+            <li><strong>Holistic therapies:</strong> we integrate paramedical care like specialized physiotherapy, osteopathy, and acupuncture, to support your everyday comfort and post-surgery recovery.</li>
+          </ul>
+        </div>
+
+        <div class="section-head">
+          <h3>Exploring your surgical options</h3>
+          <p class="muted">
+            When conservative treatments are no longer effective, minimally invasive surgery offers the most precise and less painful solution. Thanks to robotic-assisted surgery, it allows us to optimally remove endometriosis lesions while preserving healthy tissue and fertility whenever possible and desired.
+          </p>
+          <p class="muted">
+            In Switzerland, we have the opportunity to offer world-class expertise with the most recent technology, ensuring safety, a rapid recovery, and minimal scarring.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Helpful Resources</h3>
+          <p class="muted">You do not have to navigate this alone. We highly recommend exploring the resources and supportive communities at S-Endo and EndoFrance.</p>
+          <div class="cta-row">
+            <a class="btn btn-secondary" href="https://s-endo.ch/" target="_blank" rel="noopener noreferrer">S-Endo</a>
+            <a class="btn btn-secondary" href="https://www.endofrance.org/" target="_blank" rel="noopener noreferrer">EndoFrance</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="surgery" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Surgery</p>
+          <h2>Minimally invasive surgery</h2>
+          <p class="muted">Surgical treatments for women's health conditions, designed for optimal results and quick recovery.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>Conventional laparoscopy</h3>
+            <p class="muted">Keyhole surgery through tiny incisions to diagnose and treat gynecological conditions with minimal recovery time.</p>
+            <p>Also known as "keyhole surgery," conventional laparoscopy allows us to look inside your abdomen and pelvis using a small camera and specialized instruments. Instead of a large cut, we only make a few tiny incisions.</p>
+            <p>This minimally invasive approach means you will experience less post-operative pain, minimal scarring, and can usually return to your daily activities much faster than with traditional open surgery. It is a highly effective method for diagnosing and treating conditions like endometriosis, ovarian cysts, and fibroids.</p>
+          </article>
+
+          <article class="card">
+            <h3>Robotic surgery</h3>
+            <p class="muted">A useful advanced laparoscopy tool, enabling high precision in treating specific cases.</p>
+            <p>Robotic-assisted surgery takes minimally invasive care to the next level. While the surgeon remains entirely in control at all times, this advanced technology provides a high-definition 3D view and enhanced flexibility through robotic arms.</p>
+            <p>This allows for unparalleled precision during delicate or complex procedures, such as deep endometriosis removal. For you, it combines the benefits of smaller scars and quicker recovery, alongside the utmost surgical accuracy.</p>
+          </article>
+
+          <article class="card">
+            <h3>Hysteroscopy</h3>
+            <p class="muted">Examining and treating the inside of your uterus without any external incisions.</p>
+            <p>Hysteroscopy is a gentle procedure that requires absolutely no external incisions. We carefully insert a thin, lighted tube (hysteroscope) through the natural opening of the vagina and cervix to directly examine the inside of your uterus.</p>
+            <p>This method is ideal for finding the cause of abnormal bleeding and allows us to simultaneously treat issues like uterine polyps or small fibroids. Because there are no cuts, recovery is incredibly fast, often allowing you to go home the very same day with minimal discomfort.</p>
+          </article>
+
+          <article class="card">
+            <h3>Laparotomy</h3>
+            <p class="muted">In some situations, one big incision is required to adequately treat the patient.</p>
+            <p>Also known as open surgery, a laparotomy involves a single, larger incision in the lower abdomen. While we always prioritize minimally invasive methods whenever possible, this approach is sometimes the safest and most effective option for removing particularly large fibroids or managing complex pelvic conditions.</p>
+            <p>If a laparotomy is necessary for your health, our team will guide you through every step, ensuring your pain is carefully managed and supporting you closely throughout your recovery.</p>
+          </article>
+        </div>
+
+        <div class="cta-row" style="margin-top: 22px;">
+          <a class="btn btn-secondary" href="#pathologies">Learn about pathologies</a>
+          <a class="btn btn-secondary" href="#about">Learn about Alexy</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">About</p>
+          <h2>Dr. Choffel</h2>
+          <p class="muted">
+            I’m Alexy Choffel, an Obstetrics and Gynaecology Surgeon licensed under the Swiss Medical Institution.
+            My expertise focuses on patients healthcare and wellbeing.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>A commitment to excellence in women's healthcare</h3>
+            <p>For over 12 years, I have dedicated my career to providing quality care in obstetrics and gynecology. My approach combines cutting-edge surgical expertise with personalized and compassionate attention, as I believe every woman deserves healthcare that truly understands and addresses her unique needs.</p>
+          </article>
+
+          <article class="card">
+            <h3>My philosophy</h3>
+            <p>Healthcare should never feel routine. Each patient brings their own story, concerns, and goals. That is why I take the time to understand not just your symptoms, but you as a person. Together, we will explore your options, answer your questions, and create a treatment plan that aligns with your values and lifestyle.</p>
+            <p>I believe in empowering my patients through knowledge. When you understand your health, you can make confident decisions about your care. My role is to guide you with expertise while respecting your autonomy every step of the way.</p>
+          </article>
+
+          <article class="card">
+            <h3>Education &amp; Expertise</h3>
+            <p>Étude de médecine France : Université de Franche Comte de 2002 à 2008.</p>
+            <p>FMH-certified Gynecologist and Obstetrician, specializing in minimally invasive and robotic pelvic surgery. I practice in several private clinics in Geneva and have been part of the Endometriosis Center at HUG (Geneva University Hospitals) since 2017, where I serve as an associate surgeon, and trainer.</p>
+            <p>I apply my expertise to each patient, combining my technical surgical skills with personalized care. Medical studies in France: University of Franche-Comté from 2002 to 2008. Specialized residency in obstetrics and gynecology at CHU of Réunion and Bordeaux. 8 years as a Chief Resident, including 6 years at HUG, primarily in gynecological surgery.</p>
+          </article>
+
+          <article class="card">
+            <h3>Areas of Specialization</h3>
+            <p>My practice encompasses the full spectrum of women's healthcare, with particular expertise in:</p>
+            <ul class="list-clean">
+              <li><strong>Advanced surgical care</strong>: minimally invasive gynecological surgery, robotic-assisted procedures, laparoscopic and hysteroscopic interventions.</li>
+              <li><strong>Complex conditions</strong>: endometriosis diagnosis and management, fibroid treatment options, ovarian cyst management.</li>
+              <li><strong>Women's health across all life stages</strong>: preventive care and wellness, reproductive health, menopause management, gynecological oncology screening.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Beyond the clinic</h3>
+            <p>I believe in giving back to the community through education and advocacy. I regularly participate in community programs, working to advance women's healthcare and increase access to quality medical services.</p>
+            <p>When I am not in the clinic or operating room, I enjoy being with my family, play tennis and do pilates, which help me maintain the balance and perspective essential to providing compassionate care.</p>
+          </article>
+
+          <article class="card">
+            <h3>Geneva Endometriosis Network</h3>
+            <p>Key collaborator of the Geneva Endometriosis Network since its inception, I combine the advanced knowledge and expertise of professionals to ensure that each patient benefits from the collective expertise of Geneva's best specialists. We meet once a month to discuss cases requiring a collegiate decision.</p>
+          </article>
+        </div>
+
+        <div class="section-head" style="margin-top: 28px;">
+          <h3>What our patients say about us:</h3>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <blockquote class="quote">
+              I am a patient of Dr. Alexy Choffel. I was fortunate enough to find him after a long life of pain and suffering. As his patient, I can attest not only to his contemporary surgical approach (much less invasive and painful), but also to his commitment to issues so deeply rooted in women's lives (particularly endometriosis, which I suffered from) since the beginning of time, and which have only recently been brought back into the public eye. Dr. Choffel is already part of the history of medicine's evolution toward the well-being of women, a history forgotten for so many centuries, and all the more so because of his great humanity and genuine compassion. I confided in him with complete trust. And I am certain that my life will never be the same again thanks to him. I also want to emphasize the excellent team that Dr. Choffel selected to operate on me. I traveled many kilometers to be treated in Geneva by Dr. Alexy Choffel. And I do not regret a single minute of this entire journey of healing and new life that I am on. Thank you, Dr. Choffel. Thank you to all the doctors you choose for us, your patients.
+            </blockquote>
+            <p class="testimonial-name">Sandra Cristina da Costa</p>
+          </article>
+
+          <article class="card">
+            <blockquote class="quote">Dr. Choffel is an excellent professional; he demonstrates great gentleness and attentive listening skills. His genuine concern is truly commendable. I warmly recommend Dr. Choffel to anyone seeking a competent and empathetic physician.</blockquote>
+            <p class="testimonial-name">AS DAVID</p>
+          </article>
+
+          <article class="card">
+            <blockquote class="quote">I am followed by Dr. Choffel for my routine gynecological care and I find him very professional and compassionate. The team is also friendly.</blockquote>
+            <p class="testimonial-name">Adelaide Wavreille</p>
+          </article>
+
+          <article class="card">
+            <blockquote class="quote">I was examined by Dr. Choffel; he is very attentive and professional. He was able to reassure me by answering all my questions.</blockquote>
+            <p class="testimonial-name">Elvina Malbois</p>
+          </article>
+
+          <article class="card">
+            <blockquote class="quote">Excellent practice. Dr. Choffel, in particular, is so patient, attentive, and gentle. He is a true gem in his profession.</blockquote>
+            <p class="testimonial-name">CHEZ RACHEL</p>
+          </article>
+
+          <article class="card">
+            <blockquote class="quote">Dr. Choffel is an excellent doctor who listens and is very professional!</blockquote>
+            <p class="testimonial-name">Joyce Mazzola</p>
+          </article>
+        </div>
+
+        <div class="banner">
+          <h3>Personalised healthcare solutions for your unique needs. Expert guidance every step of the way.</h3>
+          <p>Start your journey to better health today.</p>
+          <div>
+            <a class="btn btn-primary" href="#appointments">Book an appointment</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>Dr. Alexy Choffel</strong> · Obstetrics and Gynaecology Surgeon · Geneva, Switzerland</p>
+    </div>
+  </footer>
 </body>
 </html>
